@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#145C4F">
+<title>رحلة الكارب | CarbQuest KSA</title>
+<style>
+:root{
+  --ink:#1C2B28; --muted:#4A5A56; --bg:#F3F7F1; --card:#FFFFFF; --line:#DDE3DC;
+  --teal:#145C4F; --teal-d:#0E4239; --teal-l:#DDEFE6; --saffron:#F2A93B; --saffron-l:#FFF4DF; --brown:#6B4A0B;
+  --red:#B3412F; --red-l:#FBE7E3; --grey:#E8ECE7;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:#D9E4DC;color:var(--ink);font-family:"Tajawal","Noto Sans Arabic","Segoe UI",Tahoma,"DejaVu Sans",sans-serif;-webkit-tap-highlight-color:transparent}
+#app{max-width:440px;min-height:100vh;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative}
+button{font-family:inherit;cursor:pointer}
+.top{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px;gap:10px}
+.brand{font-size:22px;font-weight:800;color:var(--teal)}
+.pill{display:flex;align-items:center;gap:6px;background:var(--card);border-radius:999px;padding:6px 12px;font-weight:700;font-size:15px}
+.screen{flex:1;padding:0 18px 100px}
+h1{font-size:26px;margin:6px 0 4px}
+h2{font-size:18px;margin:20px 0 10px}
+.sub{color:var(--muted);font-size:15px;margin:0}
+.card{background:var(--card);border-radius:20px;padding:16px}
+.hero{background:var(--teal);color:#fff;border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.hero .tag{color:#F7C873;font-weight:700;font-size:14px}
+.hero p{margin:0;color:#E3EFEC;line-height:1.6}
+.btn{border:0;border-radius:16px;padding:14px 18px;min-height:48px;font-size:17px;font-weight:800}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.accent{background:var(--saffron);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--teal)}
+.btn.light{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.opt:focus-visible,.lvl:focus-visible,.navb:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.lvl{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--card);border:2px solid transparent;border-radius:16px;padding:12px 14px;margin-bottom:10px;color:var(--ink);font-size:16px}
+.lvl.current{background:var(--saffron-l);border-color:var(--saffron)}
+.lvl.locked{background:var(--grey);color:#4F5D59;cursor:not-allowed}
+.dot{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-weight:800;background:var(--teal-l);color:var(--teal)}
+.lvl.current .dot{background:var(--saffron);color:var(--ink)}
+.lvl.locked .dot{background:#D5DBD4;color:#4F5D59}
+.lvl b{display:block}
+.lvl small{color:var(--muted);font-size:13px}
+.stars{color:#B9770E;letter-spacing:2px}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:440px;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:8px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.navb{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12.5px;color:var(--muted);min-width:64px;min-height:48px;padding:4px}
+.navb.on{color:var(--teal);font-weight:800}
+.progress{height:8px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress>div{height:8px;background:var(--saffron);border-radius:999px;transition:width .3s}
+.plate{background:var(--card);border-radius:24px;padding:16px;margin-top:14px}
+.items{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.item{width:112px;background:#F7F9F6;border-radius:16px;padding:10px 6px;text-align:center}
+.item svg{display:block;margin:0 auto 4px}
+.item b{display:block;font-size:14px}
+.item small{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 6px;min-height:76px;color:var(--ink)}
+.opt .big{display:block;font-size:24px;font-weight:800}
+.opt .sm{display:block;font-size:13px;color:var(--muted)}
+.opt.right{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.right .sm{color:#E3EFEC}
+.opt.wrong{background:var(--red-l);border-color:var(--red)}
+.fb{border-radius:18px;padding:14px 16px;margin-top:14px;line-height:1.6}
+.fb.ok{background:var(--teal-l)}
+.fb.no{background:var(--saffron-l)}
+.fb h3{margin:0 0 4px;font-size:18px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--grey)}
+.row:last-child{border-bottom:0}
+.row .grow{flex:1}
+.chip{font-size:13px;font-weight:700;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.chip.warn{background:var(--saffron-l);color:var(--brown)}
+.chip.good{background:var(--teal-l);color:var(--teal)}
+.chip.grey{background:var(--grey);color:#4F5D59}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat .lbl{font-size:13px;color:var(--muted)}
+.stat .val{font-size:26px;font-weight:800;margin-top:2px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;border-bottom:1px solid var(--line);padding:0 4px;margin-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;height:100%;font-size:12px;color:var(--muted)}
+.bar div{width:100%;background:#B7D3CA;border-radius:8px 8px 0 0;min-height:3px}
+.bar.last div{background:var(--teal)}
+.barlbls{display:flex;gap:10px;padding:6px 4px 0;font-size:12px;color:var(--muted)}
+.barlbls span{flex:1;text-align:center}
+.badge{display:flex;align-items:center;gap:12px}
+.badge .ic{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:var(--saffron)}
+.badge.off .ic{background:var(--grey)}
+.badge.off{color:#4F5D59}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=text],input[type=number],input[type=search]{width:100%;font-family:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+input:focus{outline:none;border-color:var(--teal)}
+.seg{display:flex;flex-direction:column;gap:8px}
+.seg button{text-align:right;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;color:var(--ink);min-height:48px}
+.seg button.on{border-color:var(--teal);background:var(--teal-l)}
+.seg small{display:block;color:var(--muted);font-size:13px}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:40px;height:40px;border-radius:12px;border:2px solid var(--line);background:#fff;font-size:20px;font-weight:800;color:var(--teal)}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.total{position:sticky;bottom:78px;background:var(--teal);color:#fff;border-radius:20px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.note{font-size:13.5px;color:var(--muted);line-height:1.6;display:flex;gap:8px;margin-top:12px}
+.center{text-align:center}
+.big-ic{width:80px;height:80px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 8px}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-weight:700;z-index:20}
+.back{width:44px;height:44px;border-radius:14px;background:var(--card);border:0;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+#report{display:none}
+@media print{
+  body{background:#fff}
+  #app,nav,.toast{display:none!important}
+  #report{display:block;font-size:12pt;padding:10mm;color:#000}
+  #report h1{font-size:18pt}
+  #report table{width:100%;border-collapse:collapse;margin-top:8px}
+  #report th,#report td{border:1px solid #999;padding:6px;text-align:right}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="report"></div>
+<script>
+(function(){
+"use strict";
+
+/* ---------- Food library: carbohydrate per stated portion (15 g exchange system) ---------- */
+var GROUPS = {grain:"الأرز والنشويات", bread:"الخبز والحبوب", fruit:"التمر والفواكه", milk:"الحليب والمشروبات", sweet:"الحلويات والمقليات", free:"بروتين وخضار"};
+var F = {
+  rice_cup:{n:"أرز مطبوخ (كبسة)", p:"كوب واحد", c:45, g:"grain", ic:"rice"},
+  rice_third:{n:"أرز مطبوخ", p:"ثلث كوب", c:15, g:"grain", ic:"rice"},
+  pasta:{n:"مكرونة مطبوخة", p:"كوب واحد", c:45, g:"grain", ic:"pasta"},
+  potato:{n:"بطاطس مسلوقة", p:"نص كوب", c:15, g:"grain", ic:"potato"},
+  jareesh:{n:"جريش مطبوخ", p:"نص كوب", c:15, g:"grain", ic:"bowl", approx:true},
+  ful:{n:"فول مدمس", p:"نص كوب", c:15, g:"grain", ic:"bowl"},
+  oats:{n:"شوربة شوفان", p:"كوب واحد", c:15, g:"grain", ic:"bowl", approx:true},
+  fries:{n:"بطاطس مقلية", p:"علبة صغيرة", c:30, g:"sweet", ic:"fries", approx:true, fat:true},
+  khubz:{n:"خبز عربي (١٥ سم)", p:"رغيف واحد", c:30, g:"bread", ic:"bread"},
+  toast:{n:"خبز توست", p:"شريحة", c:15, g:"bread", ic:"toast"},
+  flakes:{n:"كورن فليكس", p:"ثلاثة أرباع كوب", c:15, g:"bread", ic:"bowl"},
+  samboosa:{n:"سمبوسة", p:"حبة واحدة", c:10, g:"sweet", ic:"samboosa", approx:true, fat:true},
+  dates:{n:"تمر", p:"٣ حبات صغيرة", c:15, g:"fruit", ic:"date"},
+  apple:{n:"تفاحة", p:"حبة صغيرة", c:15, g:"fruit", ic:"apple"},
+  banana:{n:"موز", p:"حبة صغيرة", c:15, g:"fruit", ic:"banana"},
+  orange:{n:"برتقال", p:"حبة صغيرة", c:15, g:"fruit", ic:"orange"},
+  watermelon:{n:"بطيخ", p:"كوب وربع مكعبات", c:15, g:"fruit", ic:"melon"},
+  milk:{n:"حليب", p:"كوب (٢٤٠ مل)", c:12, g:"milk", ic:"cup"},
+  laban:{n:"لبن", p:"كوب (٢٤٠ مل)", c:12, g:"milk", ic:"cup"},
+  juice:{n:"عصير برتقال", p:"نص كوب", c:15, g:"milk", ic:"juice"},
+  cola:{n:"مشروب غازي", p:"علبة ٣٣٠ مل", c:35, g:"milk", ic:"can"},
+  icecream:{n:"آيسكريم", p:"نص كوب", c:15, g:"sweet", ic:"ice"},
+  chicken:{n:"دجاج أو لحم", p:"قطعة", c:0, g:"free", ic:"meat", fat:true},
+  egg:{n:"بيض", p:"حبة", c:0, g:"free", ic:"egg"},
+  cheese:{n:"جبن", p:"شريحة", c:0, g:"free", ic:"cheese"},
+  salad:{n:"سلطة خضار", p:"صحن صغير", c:0, g:"free", ic:"salad"},
+  water:{n:"ماء", p:"كوب", c:0, g:"free", ic:"cup"}
+};
+
+/* ---------- Levels ---------- */
+var LEVELS = [
+  {id:1, t:"التمر والفواكه", badge:"خبير التمر", q:[
+    {n:"سناك العصر", it:[["dates",1]]},
+    {n:"تمر وحليب", it:[["dates",1],["milk",1]]},
+    {n:"صحن فواكه", it:[["apple",1],["banana",1]]},
+    {n:"بطيخ وتمر", it:[["watermelon",1],["dates",1]]},
+    {n:"موز وعصير", it:[["banana",1],["juice",1]]}]},
+  {id:2, t:"الفطور والخبز", badge:"نجم الفطور", q:[
+    {n:"سندويش جبن", it:[["khubz",1],["cheese",1]]},
+    {n:"فطور فول", it:[["ful",1],["khubz",1],["salad",1]]},
+    {n:"توست وبيض", it:[["toast",2],["egg",1],["milk",1]]},
+    {n:"كورن فليكس", it:[["flakes",1],["milk",1]]},
+    {n:"فطور سريع", it:[["toast",2],["egg",1],["juice",1]]}]},
+  {id:3, t:"الكبسة والغداء", badge:"بطل الكبسة", q:[
+    {n:"كبسة دجاج", it:[["rice_cup",1],["chicken",1],["salad",1]]},
+    {n:"أرز ولحم ولبن", it:[["rice_third",2],["chicken",1],["laban",1]]},
+    {n:"مكرونة", it:[["pasta",1],["salad",1]]},
+    {n:"غداء الجمعة", it:[["rice_cup",1],["laban",1],["dates",1]]},
+    {n:"دجاج وبطاطس", it:[["potato",2],["chicken",1],["khubz",1]]}]},
+  {id:4, t:"مقصف المدرسة", badge:"بطل المقصف", q:[
+    {n:"سندويش وعصير", it:[["toast",2],["cheese",1],["juice",1]]},
+    {n:"بطاطس ومشروب غازي", it:[["fries",1],["cola",1]]},
+    {n:"تفاحة ولبن", it:[["apple",1],["laban",1]]},
+    {n:"سمبوسة وعصير", it:[["samboosa",2],["juice",1]]},
+    {n:"توست وموز", it:[["toast",2],["water",1],["banana",1]]}]},
+  {id:5, t:"سفرة رمضان", badge:"صائم ذكي", q:[
+    {n:"فطور الصائم", it:[["dates",1],["laban",1]]},
+    {n:"شوربة وسمبوسة", it:[["oats",1],["samboosa",2]]},
+    {n:"عشاء رمضان", it:[["rice_cup",1],["chicken",1],["salad",1],["dates",1]]},
+    {n:"حلا بعد التراويح", it:[["icecream",2]]},
+    {n:"السحور", it:[["ful",1],["khubz",1],["laban",1]]}]}
+];
+
+var AGES = {
+  small:{t:"٦ – ٩ سنوات", d:"عملات الكارب (كل عملة = ١٥ غ)"},
+  mid:{t:"١٠ – ١٣ سنة", d:"بالغرامات"},
+  teen:{t:"١٤ – ١٨ سنة", d:"بالغرامات + نصائح الدهون والبروتين"}
+};
+
+/* ---------- Storage (safe) ---------- */
+var KEY="carbquest_v1", mem=null;
+function blank(){return {name:"",age:"small",coins:0,levels:{},badges:[],days:[],log:[],meal:{}};}
+function load(){try{var s=localStorage.getItem(KEY);if(s)return JSON.parse(s);}catch(e){} return mem||blank();}
+function save(){mem=S;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+var S=load();
+
+/* ---------- Helpers ---------- */
+function ar(n){return Number(n).toLocaleString("ar-SA");}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function total(q){return q.it.reduce(function(a,x){return a+F[x[0]].c*x[1];},0);}
+function cw(v){return v===1?"عملة":(v===2?"عملتين":"عملات");}
+function coins(g){return Math.max(0,Math.round(g/15));}
+function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();}
+function streak(){
+  var set={};S.days.forEach(function(d){set[d]=1;});
+  var n=0,d=new Date();
+  if(!set[today()])d.setDate(d.getDate()-1);
+  while(true){var k=d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();if(set[k]){n++;d.setDate(d.getDate()-1);}else break;}
+  return n;
+}
+function mainGroup(q){var best=null,bc=-1;q.it.forEach(function(x){var c=F[x[0]].c*x[1];if(c>bc){bc=c;best=F[x[0]].g;}});return best;}
+function mainFood(q){var best=null,bc=-1;q.it.forEach(function(x){var c=F[x[0]].c*x[1];if(c>bc){bc=c;best=x[0];}});return best;}
+function unlocked(id){if(id===1)return true;var p=S.levels[id-1];return !!(p&&p.best>=3);}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function toast(msg){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove();},1800);}
+
+/* ---------- Icons ---------- */
+var ICONS={
+  rice:'<ellipse cx="28" cy="38" rx="22" ry="8" fill="#DDE3DC"/><path d="M10 36c2-14 12-22 18-22s16 8 18 22z" fill="#E9B04F"/><path d="M18 28h4M27 22h4M33 30h4" stroke="#C98A26" stroke-width="2" stroke-linecap="round"/>',
+  pasta:'<ellipse cx="28" cy="38" rx="22" ry="8" fill="#DDE3DC"/><path d="M10 36c3-12 33-12 36 0z" fill="#F0C75E"/><path d="M14 32c6-4 10 4 16 0s10 4 14 0" stroke="#C9952F" stroke-width="2" fill="none"/>',
+  potato:'<ellipse cx="28" cy="30" rx="16" ry="12" fill="#D8B072"/><circle cx="22" cy="27" r="1.8" fill="#9A7440"/><circle cx="33" cy="33" r="1.8" fill="#9A7440"/>',
+  bowl:'<path d="M8 26h40c0 12-9 18-20 18S8 38 8 26z" fill="#C97B4A"/><ellipse cx="28" cy="26" rx="20" ry="5" fill="#E2B36B"/>',
+  fries:'<path d="M16 22h24l-3 24H19z" fill="#D9503F"/><path d="M19 22l-2-12M24 22l-1-14M29 22v-15M34 22l1-13M38 22l2-10" stroke="#F0C75E" stroke-width="3.5" stroke-linecap="round"/>',
+  bread:'<ellipse cx="28" cy="30" rx="20" ry="14" fill="#E7C28A"/><ellipse cx="28" cy="30" rx="14" ry="9" fill="#F2D7A6"/>',
+  toast:'<path d="M14 22c0-8 28-8 28 0v22H14z" fill="#D9A55B"/><path d="M18 24c0-5 20-5 20 0v17H18z" fill="#F2D7A6"/>',
+  samboosa:'<path d="M10 42L28 12l18 30z" fill="#D9A55B"/><path d="M16 38l12-20 12 20" stroke="#B9822F" stroke-width="2" fill="none"/>',
+  date:'<ellipse cx="18" cy="30" rx="7" ry="12" fill="#7A3E1D"/><ellipse cx="30" cy="30" rx="7" ry="12" fill="#8C4A22"/><ellipse cx="42" cy="30" rx="7" ry="12" fill="#7A3E1D"/>',
+  apple:'<circle cx="28" cy="32" r="14" fill="#D9503F"/><path d="M28 18c0-4 2-7 5-8" stroke="#6B4A0B" stroke-width="2.5" fill="none"/><path d="M30 16c4-3 8-2 9 0-3 3-6 3-9 0z" fill="#6BAF5B"/>',
+  banana:'<path d="M12 18c4 18 20 26 34 20-2 6-12 10-22 6S10 30 12 18z" fill="#F2C94C"/><path d="M12 18l-2-4" stroke="#6B4A0B" stroke-width="2.5"/>',
+  orange:'<circle cx="28" cy="31" r="14" fill="#F29A3B"/><path d="M28 17c2-3 6-4 8-3" stroke="#6BAF5B" stroke-width="3" fill="none"/>',
+  melon:'<path d="M8 22h40a20 20 0 0 1-40 0z" fill="#4F9A4A"/><path d="M12 22h32a16 16 0 0 1-32 0z" fill="#E8594A"/><circle cx="22" cy="28" r="1.6" fill="#1C2B28"/><circle cx="34" cy="28" r="1.6" fill="#1C2B28"/><circle cx="28" cy="33" r="1.6" fill="#1C2B28"/>',
+  cup:'<path d="M17 14h22l-3 30H20z" fill="#EEF3F6" stroke="#9FB3BE" stroke-width="2"/><path d="M18.5 24h19l-2 18H20.5z" fill="#FFFFFF"/>',
+  juice:'<path d="M17 14h22l-3 30H20z" fill="#EEF3F6" stroke="#9FB3BE" stroke-width="2"/><path d="M18.5 24h19l-2 18H20.5z" fill="#F29A3B"/>',
+  can:'<rect x="18" y="12" width="20" height="34" rx="4" fill="#C0392B"/><rect x="18" y="22" width="20" height="10" fill="#E8EEF0"/>',
+  ice:'<path d="M20 30l8 18 8-18z" fill="#D9A55B"/><circle cx="23" cy="25" r="7" fill="#F6D1DC"/><circle cx="33" cy="25" r="7" fill="#F3E2C0"/><circle cx="28" cy="18" r="7" fill="#8C4A22"/>',
+  meat:'<path d="M18 36c-6-6-4-18 6-20s18 6 14 16c-3 7-12 10-20 4z" fill="#9A5B2E"/><path d="M18 36l-6 6" stroke="#E8E1D6" stroke-width="4" stroke-linecap="round"/>',
+  egg:'<ellipse cx="28" cy="31" rx="18" ry="13" fill="#FFFFFF" stroke="#DDE3DC" stroke-width="2"/><circle cx="28" cy="31" r="6" fill="#F2B632"/>',
+  cheese:'<path d="M10 40V26l30-10 6 10v14z" fill="#F4CF5D"/><circle cx="20" cy="33" r="2.5" fill="#E2B33D"/><circle cx="34" cy="30" r="2" fill="#E2B33D"/>',
+  salad:'<path d="M8 28h40c0 10-9 16-20 16S8 38 8 28z" fill="#E8EEF0"/><circle cx="18" cy="26" r="6" fill="#6BAF5B"/><circle cx="28" cy="23" r="7" fill="#8CC56F"/><circle cx="38" cy="26" r="5" fill="#D9503F"/>'
+};
+function icon(k,s){s=s||56;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 56 56" aria-hidden="true">'+(ICONS[k]||ICONS.bowl)+'</svg>';}
+var I={
+  coin:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#B9770E" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9 12h6M12 9v6"/></svg>',
+  check:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 12l5 5 9-10"/></svg>',
+  lock:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 5l7 7-7 7"/></svg>',
+  star:'<svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1C2B28" stroke-width="2"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>',
+  info:'<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#145C4F" stroke-width="2" style="flex-shrink:0;margin-top:2px"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+  home:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>',
+  calc:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>',
+  trophy:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 4h8v5a4 4 0 0 1-8 0zM12 13v4M8 20h8M16 6h3a3 3 0 0 1-3 4M8 6H5a3 3 0 0 0 3 4"/></svg>',
+  family:'<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 19a6 6 0 0 1 12 0M14 19a4 4 0 0 1 7 0"/></svg>'
+};
+
+/* ---------- Router ---------- */
+var R={screen:S.name?"home":"setup", tab:"home", play:null, parentOk:false, gate:null, q:""};
+var app=document.getElementById("app");
+function go(s,extra){R.screen=s;if(extra)for(var k in extra)R[k]=extra[k];render();window.scrollTo(0,0);}
+
+function nav(){
+  var tabs=[["home","الرئيسية",I.home],["meal","حاسبة الوجبة",I.calc],["badges","جوائزي",I.trophy],["parent","الأهل",I.family]];
+  return '<nav aria-label="القائمة">'+tabs.map(function(t){
+    return '<button class="navb'+(R.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'" aria-current="'+(R.tab===t[0]?'page':'false')+'">'+t[2]+t[1]+'</button>';
+  }).join("")+'</nav>';
+}
+function topbar(){return '<div class="top"><div class="brand">رحلة الكارب</div><div class="pill" aria-label="العملات">'+I.coin+'<span>'+ar(S.coins)+' عملة</span></div></div>';}
+
+/* ---------- Screens ---------- */
+function vSetup(){
+  var a=R.setupAge||S.age||"small";
+  return '<div class="top"><div class="brand">رحلة الكارب</div></div><div class="screen">'+
+  '<h1>أهلاً بك في رحلة الكارب</h1><p class="sub">لعبة تعلّمك تعدّ الكربوهيدرات في أكلاتنا السعودية.</p>'+
+  '<div class="card" style="margin-top:16px"><label for="nm">اسم البطل</label><input id="nm" type="text" maxlength="20" autocomplete="off" value="'+esc(S.name||"")+'" placeholder="اكتب الاسم">'+
+  '<label id="agl">العمر</label><div class="seg" role="radiogroup" aria-labelledby="agl">'+
+  Object.keys(AGES).map(function(k){return '<button role="radio" aria-checked="'+(a===k)+'" class="'+(a===k?'on':'')+'" data-age="'+k+'"><b>'+AGES[k].t+'</b><small>'+AGES[k].d+'</small></button>';}).join("")+
+  '</div><button class="btn primary block" id="start" style="margin-top:18px">يلا نبدأ</button></div>'+
+  '<div class="note">'+I.info+'<div>التطبيق تعليمي. جرعة الإنسولين يحددها فريقك الطبي دائماً.</div></div></div>';
+}
+
+function vHome(){
+  function best(id){return S.levels[id]?S.levels[id].best:0;}
+  var cur=LEVELS.filter(function(l){return unlocked(l.id)&&best(l.id)<3;})[0]||LEVELS.filter(function(l){return unlocked(l.id)&&best(l.id)<5;})[0]||LEVELS[LEVELS.length-1];
+  var st=streak();
+  var h=topbar()+'<div class="screen"><h1>أهلاً يا '+esc(S.name)+'!</h1><p class="sub">'+(st?('سلسلة '+ar(st)+' '+(st===1?'يوم':'أيام')+' متتالية · '):'')+AGES[S.age].d+'</p>'+
+  '<div class="hero"><div class="tag">التحدي التالي</div><div style="font-size:22px;font-weight:800">المستوى '+ar(cur.id)+': '+cur.t+'</div><p>خمّن كم كارب في ٥ صحون من أكلنا.</p>'+
+  '<button class="btn accent" data-level="'+cur.id+'" style="align-self:flex-start">ابدأ التحدي</button></div>'+
+  '<h2>مسار الرحلة</h2>';
+  LEVELS.forEach(function(l){
+    var p=S.levels[l.id], un=unlocked(l.id), isCur=(l.id===cur.id);
+    var cls=!un?'locked':(isCur?'current':'');
+    var stars=p?('<span class="stars" aria-label="'+ar(p.best)+' من ٥">'+'★'.repeat(p.best)+'☆'.repeat(5-p.best)+'</span>'):'';
+    var sub=!un?'يُفتح بعد ٣ إجابات صحيحة في المستوى السابق':(p?stars:'جديد');
+    h+='<button class="lvl '+cls+'" '+(un?'data-level="'+l.id+'"':'disabled aria-disabled="true"')+'><div class="dot">'+(!un?I.lock:(p&&p.best>=3&&!isCur?I.check:ar(l.id)))+'</div><div style="flex:1"><b>'+ar(l.id)+' · '+l.t+'</b><small>'+sub+'</small></div></button>';
+  });
+  return h+'</div>'+nav();
+}
+
+function startLevel(id){
+  var L=LEVELS.filter(function(l){return l.id===id;})[0];
+  R.play={L:L, i:0, score:0, picked:null, order:shuffle(L.q.slice()), opts:null};
+  buildOpts();go("play");
+}
+function buildOpts(){
+  var P=R.play, q=P.order[P.i], g=total(q);
+  if(S.age==="small"){
+    var c=coins(g), set=c<=1?[1,2,3]:[c-1,c,c+1];
+    if(c===0)set=[0,1,2];
+    P.opts=shuffle(set.map(function(v){return {v:v,big:ar(v),sm:cw(v)+' · '+ar(v*15)+' غ',ok:v===c};}));
+  }else{
+    var d=shuffle([[-15,15,30],[-30,-15,15],[-15,15,-30]])[0];
+    var vals=[g].concat(d.map(function(x){return g+x;})).filter(function(v){return v>=0;});
+    while(vals.length<4)vals.push(vals[vals.length-1]+15);
+    P.opts=shuffle(vals.map(function(v){return {v:v,big:ar(v),sm:'غرام',ok:v===g};}));
+  }
+  P.picked=null;
+}
+function vPlay(){
+  var P=R.play, q=P.order[P.i], g=total(q), c=coins(g), done=P.picked!==null;
+  var h='<div class="top"><button class="back" id="quit" aria-label="رجوع">'+I.back+'</button><div style="flex:1"><div class="sub" style="font-size:13px">المستوى '+ar(P.L.id)+' · السؤال '+ar(P.i+1)+' من ٥</div><div class="progress" style="margin-top:6px"><div style="width:'+((P.i+(done?1:0))/5*100)+'%"></div></div></div></div><div class="screen">'+
+  '<h1 style="font-size:22px">'+(S.age==="small"?'كم عملة كارب في هذا الصحن؟':'كم غرام كربوهيدرات في هذا الصحن؟')+'</h1>'+
+  (S.age==="small"?'<p class="sub">كل عملة = ١٥ غرام كربوهيدرات</p>':'')+
+  '<div class="plate"><div style="text-align:center;font-weight:800;font-size:18px;margin-bottom:10px">'+esc(q.n)+'</div><div class="items">'+
+  q.it.map(function(x){var f=F[x[0]];return '<div class="item">'+icon(f.ic)+'<b>'+f.n+'</b><small>'+(x[1]>1?ar(x[1])+' × ':'')+f.p+'</small></div>';}).join("")+'</div></div>'+
+  '<div class="opts'+(P.opts.length===3?' three':'')+'" role="group" aria-label="الخيارات">'+
+  P.opts.map(function(o,k){var cls=done?(o.ok?' right':(P.picked===k?' wrong':'')):'';return '<button class="opt'+cls+'" data-opt="'+k+'" '+(done?'disabled':'')+'><span class="big">'+o.big+'</span><span class="sm">'+o.sm+'</span></button>';}).join("")+'</div>';
+  if(done){
+    var ok=P.opts[P.picked].ok;
+    h+='<div class="fb '+(ok?'ok':'no')+'" role="status"><h3>'+(ok?'إجابة صحيحة! +٢٠ عملة':'قريب! الجواب الصحيح '+(S.age==="small"?ar(c)+' '+cw(c):ar(g)+' غ'))+'</h3>'+
+    '<div>'+q.it.map(function(x){var f=F[x[0]];return f.n+(x[1]>1?' ×'+ar(x[1]):'')+': '+ar(f.c*x[1])+' غ'+(f.approx?' (تقريبي)':'');}).join(' · ')+'</div>'+
+    '<div style="margin-top:4px;font-weight:700">المجموع: '+ar(g)+' غ'+(S.age==="small"?' ≈ '+ar(c)+' '+cw(c):'')+'</div>';
+    if(S.age==="teen"&&q.it.some(function(x){return F[x[0]].fat;}))h+='<div style="margin-top:8px">نصيحة: الوجبات الغنية بالدهون والبروتين قد ترفع السكر بعد عدة ساعات. اسأل فريقك الطبي عن طريقة تعديل الجرعة لها.</div>';
+    h+='</div><button class="btn primary block" id="next" style="margin-top:14px">'+(P.i<4?'السؤال التالي':'شوف النتيجة')+'</button>';
+  }
+  return h+'</div>';
+}
+function answer(k){
+  var P=R.play;if(P.picked!==null)return;
+  P.picked=k;var o=P.opts[k], q=P.order[P.i], g=total(q);
+  var chosenG=S.age==="small"?o.v*15:o.v;
+  if(o.ok){P.score++;S.coins+=20;}
+  S.log.push({t:Date.now(),lv:P.L.id,f:mainFood(q),g:mainGroup(q),ok:o.ok,err:chosenG-g});
+  if(S.log.length>600)S.log=S.log.slice(-600);
+  if(S.days.indexOf(today())<0)S.days.push(today());
+  save();render();
+}
+function finishLevel(){
+  var P=R.play, prev=S.levels[P.L.id]||{best:0,plays:0};
+  prev.best=Math.max(prev.best,P.score);prev.plays++;S.levels[P.L.id]=prev;
+  var newB=[];
+  function give(b){if(S.badges.indexOf(b)<0){S.badges.push(b);newB.push(b);}}
+  if(P.score>=4)give(P.L.badge);
+  if(P.score===5)give("العلامة الكاملة");
+  if(streak()>=3)give("ثلاثة أيام متتالية");
+  save();R.result={score:P.score,newB:newB,L:P.L};go("result");
+}
+function vResult(){
+  var r=R.result, nextUn=r.L.id<5&&unlocked(r.L.id+1);
+  var h='<div class="screen" style="padding-top:36px"><div class="center"><div class="big-ic" style="background:'+(r.score>=3?'var(--saffron)':'var(--grey)')+'">'+I.star+'</div>'+
+  '<h1>'+(r.score===5?'ممتاز!':(r.score>=3?'أحسنت!':'محاولة حلوة!'))+'</h1><p class="sub" style="font-size:18px">'+ar(r.score)+' من ٥ إجابات صحيحة</p>'+
+  '<div class="stars" style="font-size:30px;margin:8px 0" aria-hidden="true">'+'★'.repeat(r.score)+'☆'.repeat(5-r.score)+'</div></div>';
+  r.newB.forEach(function(b){h+='<div class="card badge" style="margin-top:10px"><div class="ic">'+I.star+'</div><div><b>وسام جديد: '+b+'</b><div class="sub" style="font-size:14px">انضاف لجوائزك</div></div></div>';});
+  if(r.score<3)h+='<div class="fb no">تحتاج ٣ إجابات صحيحة عشان يُفتح المستوى التالي. جرّب مرة ثانية!</div>';
+  h+='<div style="display:flex;flex-direction:column;gap:10px;margin-top:18px">'+
+  (nextUn?'<button class="btn primary block" data-level="'+(r.L.id+1)+'">المستوى التالي</button>':'')+
+  '<button class="btn light block" data-level="'+r.L.id+'">العب المستوى مرة ثانية</button>'+
+  '<button class="btn ghost block" data-tab="home">العودة للرحلة</button></div></div>';
+  return h;
+}
+
+function vMeal(){
+  var keys=Object.keys(F).filter(function(k){return !R.q||F[k].n.indexOf(R.q)>=0;});
+  var g=Object.keys(S.meal).reduce(function(a,k){return a+(F[k]?F[k].c*S.meal[k]:0);},0);
+  var h=topbar()+'<div class="screen"><h1>حاسبة الوجبة</h1><p class="sub">اختر أكلك الحقيقي واعرف كم فيه كارب.</p>'+
+  '<label for="srch" style="margin-top:12px">ابحث عن أكلة</label><input id="srch" type="search" value="'+esc(R.q)+'" placeholder="مثال: تمر">';
+  Object.keys(GROUPS).forEach(function(gk){
+    var list=keys.filter(function(k){return F[k].g===gk;});if(!list.length)return;
+    h+='<h2>'+GROUPS[gk]+'</h2><div class="card" style="padding:4px 14px">';
+    list.forEach(function(k){var f=F[k],q=S.meal[k]||0;
+      h+='<div class="row">'+icon(f.ic,40)+'<div class="grow"><b>'+f.n+'</b><div class="sub" style="font-size:13px">'+f.p+' = '+ar(f.c)+' غ'+(f.approx?' (تقريبي)':'')+'</div></div>'+
+      '<div class="qty"><button data-dec="'+k+'" aria-label="إنقاص '+f.n+'">−</button><span aria-live="polite">'+ar(q)+'</span><button data-inc="'+k+'" aria-label="زيادة '+f.n+'">+</button></div></div>';});
+    h+='</div>';
+  });
+  h+='<div class="total" aria-live="polite"><div><div style="font-size:14px;color:#E3EFEC">مجموع الكربوهيدرات</div><div style="font-size:26px;font-weight:800">'+ar(g)+' غ</div></div><div style="text-align:left"><div style="font-size:14px;color:#E3EFEC">عملات الكارب</div><div style="font-size:26px;font-weight:800">≈ '+ar(coins(g))+'</div></div></div>'+
+  '<button class="btn ghost block" id="clearMeal">مسح الوجبة</button>'+
+  '<div class="note">'+I.info+'<div>القيم تقريبية حسب نظام البدائل (كل بديل = ١٥ غ). احسب جرعة الإنسولين بالنسبة اللي حددها فريقك الطبي، وراجعها مع أهلك.</div></div></div>'+nav();
+  return h;
+}
+
+function vBadges(){
+  var all=LEVELS.map(function(l){return [l.badge,'خلّص "'+l.t+'" بـ ٤ إجابات صحيحة أو أكثر'];}).concat([["العلامة الكاملة","٥ من ٥ في أي مستوى"],["ثلاثة أيام متتالية","العب ٣ أيام ورا بعض"]]);
+  var h=topbar()+'<div class="screen"><h1>جوائزي</h1><p class="sub">'+ar(S.badges.length)+' من '+ar(all.length)+' أوسمة</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">';
+  all.forEach(function(b){var on=S.badges.indexOf(b[0])>=0;h+='<div class="card badge'+(on?'':' off')+'"><div class="ic">'+(on?I.star:I.lock)+'</div><div><b>'+b[0]+'</b><div class="sub" style="font-size:14px">'+b[1]+'</div></div></div>';});
+  return h+'</div></div>'+nav();
+}
+
+function stats(){
+  var L=S.log, n=L.length, ok=L.filter(function(x){return x.ok;}).length;
+  var weeks=[0,0,0,0].map(function(_,i){var end=Date.now()-(3-i)*7*864e5, st=end-7*864e5;var w=L.filter(function(x){return x.t>st&&x.t<=end;});return w.length?Math.round(w.filter(function(x){return x.ok;}).length/w.length*100):null;});
+  var by={};L.forEach(function(x){var b=by[x.f]||(by[x.f]={n:0,ok:0,err:0});b.n++;if(x.ok)b.ok++;else b.err+=x.err;});
+  var foods=Object.keys(by).map(function(k){var b=by[k],w=b.n-b.ok;return {k:k,n:b.n,acc:Math.round(b.ok/b.n*100),err:w?Math.round(b.err/w):0};}).sort(function(a,b){return a.acc-b.acc||Math.abs(b.err)-Math.abs(a.err);});
+  var grp={};L.forEach(function(x){var b=grp[x.g]||(grp[x.g]={n:0,ok:0});b.n++;if(x.ok)b.ok++;});
+  return {n:n,acc:n?Math.round(ok/n*100):0,weeks:weeks,foods:foods,grp:grp,sessions:Object.keys(S.levels).reduce(function(a,k){return a+S.levels[k].plays;},0)};
+}
+function vParent(){
+  if(!R.parentOk){
+    if(!R.gate){var a=3+Math.floor(Math.random()*6),b=4+Math.floor(Math.random()*6);R.gate={a:a,b:b};}
+    return topbar()+'<div class="screen"><h1>لوحة الأهل</h1><p class="sub">هذي الصفحة للأهل. جاوب على السؤال عشان تدخل.</p>'+
+    '<div class="card" style="margin-top:16px"><label for="gate">كم ناتج '+ar(R.gate.a)+' × '+ar(R.gate.b)+'؟ (اكتب الرقم)</label><input id="gate" type="number" inputmode="numeric"><button class="btn primary block" id="gateGo" style="margin-top:14px">دخول</button></div></div>'+nav();
+  }
+  var s=stats();
+  var h=topbar()+'<div class="screen"><h1>لوحة الأهل</h1><p class="sub">تقدّم '+esc(S.name)+' في عدّ الكربوهيدرات</p>';
+  if(!s.n){h+='<div class="card" style="margin-top:16px">ما فيه بيانات للحين. أول ما يلعب طفلك المستويات بتظهر هنا دقته والأكلات اللي يغلط فيها.</div>';}
+  else{
+    h+='<div class="grid2" style="margin-top:14px"><div class="card stat"><div class="lbl">الدقة الكلية</div><div class="val" style="color:var(--teal)">'+ar(s.acc)+'٪</div></div><div class="card stat"><div class="lbl">عدد الأسئلة</div><div class="val">'+ar(s.n)+'</div></div></div>'+
+    '<div class="card" style="margin-top:10px"><div class="lbl" style="font-size:14px;color:var(--muted)">الدقة في آخر ٤ أسابيع</div><div class="bars">'+
+    s.weeks.map(function(w,i){return '<div class="bar'+(i===3?' last':'')+'"><span>'+(w===null?'—':ar(w)+'٪')+'</span><div style="height:'+(w===null?0:w)+'%"></div></div>';}).join("")+
+    '</div><div class="barlbls"><span>قبل ٣ أسابيع</span><span>قبل أسبوعين</span><span>الأسبوع الماضي</span><span>هذا الأسبوع</span></div></div>'+
+    '<h2>أكلات يغلط في تقديرها</h2><div class="card" style="padding:4px 14px">';
+    var weak=s.foods.filter(function(f){return f.acc<100;}).slice(0,5);
+    if(!weak.length)h+='<div class="row">ما فيه أخطاء. ممتاز!</div>';
+    weak.forEach(function(f){var dir=f.err<0?'يقدّرها أقل بـ '+ar(Math.abs(f.err))+' غ':(f.err>0?'يقدّرها أكثر بـ '+ar(f.err)+' غ':'');h+='<div class="row">'+icon(F[f.k].ic,36)+'<div class="grow"><b>'+F[f.k].n+'</b><div class="sub" style="font-size:13px">دقة '+ar(f.acc)+'٪ · '+ar(f.n)+' محاولة</div></div>'+(dir?'<span class="chip warn">'+dir+'</span>':'')+'</div>';});
+    h+='</div>';
+  }
+  h+='<div style="display:flex;flex-direction:column;gap:10px;margin-top:16px">'+
+  '<button class="btn accent block" id="print"'+(s.n?'':' disabled')+'>طباعة التقرير لأخصائي التغذية</button>'+
+  '<button class="btn light block" id="edit">تعديل الاسم والعمر</button>'+
+  '<button class="btn ghost block" id="reset">مسح كل التقدم</button></div>'+
+  '<div class="note">'+I.info+'<div>التقرير يساعد أخصائي التغذية يركّز في الزيارة على الأكلات اللي يغلط فيها طفلك.</div></div></div>'+nav();
+  return h;
+}
+function printReport(){
+  var s=stats(), d=new Date();
+  var r=document.getElementById("report");
+  r.innerHTML='<h1>تقرير رحلة الكارب</h1><p>الاسم: '+esc(S.name)+' · الفئة: '+AGES[S.age].t+' · التاريخ: '+d.toLocaleDateString("ar-SA")+'</p>'+
+  '<p>عدد الأسئلة: '+ar(s.n)+' · الدقة الكلية: '+ar(s.acc)+'٪ · عدد مرات اللعب: '+ar(s.sessions)+'</p>'+
+  '<h3>الدقة حسب مجموعة الطعام</h3><table><tr><th>المجموعة</th><th>المحاولات</th><th>الدقة</th></tr>'+
+  Object.keys(s.grp).map(function(g){var b=s.grp[g];return '<tr><td>'+GROUPS[g]+'</td><td>'+ar(b.n)+'</td><td>'+ar(Math.round(b.ok/b.n*100))+'٪</td></tr>';}).join("")+'</table>'+
+  '<h3>الأطعمة حسب الدقة</h3><table><tr><th>الطعام</th><th>المحاولات</th><th>الدقة</th><th>متوسط الخطأ عند الغلط (غ)</th></tr>'+
+  s.foods.map(function(f){return '<tr><td>'+F[f.k].n+'</td><td>'+ar(f.n)+'</td><td>'+ar(f.acc)+'٪</td><td>'+(f.err>0?'+':'')+ar(f.err)+'</td></tr>';}).join("")+'</table>'+
+  '<p style="margin-top:10px">متوسط الخطأ السالب = الطفل يقدّر الكربوهيدرات أقل من الحقيقة.</p>';
+  window.print();
+}
+
+/* ---------- Render + events ---------- */
+function render(){
+  var v={setup:vSetup,home:vHome,play:vPlay,result:vResult,meal:vMeal,badges:vBadges,parent:vParent}[R.screen];
+  app.innerHTML=v();
+}
+app.addEventListener("click",function(e){
+  var t=e.target.closest("button");if(!t||t.disabled)return;
+  if(t.dataset.age){R.setupAge=t.dataset.age;var nm=document.getElementById("nm");R.tmpName=nm?nm.value:"";render();var n2=document.getElementById("nm");if(n2)n2.value=R.tmpName;return;}
+  if(t.id==="start"){var name=(document.getElementById("nm").value||"").trim();if(!name){toast("اكتب الاسم أول");return;}S.name=name;S.age=R.setupAge||S.age||"small";save();R.tab="home";go("home");return;}
+  if(t.dataset.tab){R.tab=t.dataset.tab;go(t.dataset.tab);return;}
+  if(t.dataset.level){var id=+t.dataset.level;if(unlocked(id))startLevel(id);return;}
+  if(t.dataset.opt!==undefined){answer(+t.dataset.opt);return;}
+  if(t.id==="next"){var P=R.play;if(P.i<4){P.i++;buildOpts();render();window.scrollTo(0,0);}else finishLevel();return;}
+  if(t.id==="quit"){R.tab="home";go("home");return;}
+  if(t.dataset.inc){S.meal[t.dataset.inc]=(S.meal[t.dataset.inc]||0)+1;save();keepScroll();return;}
+  if(t.dataset.dec){var k=t.dataset.dec;if(S.meal[k]){S.meal[k]--;if(!S.meal[k])delete S.meal[k];}save();keepScroll();return;}
+  if(t.id==="clearMeal"){S.meal={};save();render();return;}
+  if(t.id==="gateGo"){var v=+document.getElementById("gate").value;if(v===R.gate.a*R.gate.b){R.parentOk=true;render();}else{toast("الإجابة غير صحيحة");R.gate=null;render();}return;}
+  if(t.id==="print"){printReport();return;}
+  if(t.id==="edit"){R.setupAge=S.age;go("setup");return;}
+  if(t.id==="reset"){if(t.dataset.sure){var keep={name:S.name,age:S.age};S=blank();S.name=keep.name;S.age=keep.age;save();toast("تم مسح التقدم");render();}else{t.dataset.sure="1";t.textContent="اضغط مرة ثانية للتأكيد";}return;}
+});
+function keepScroll(){var y=window.scrollY;render();window.scrollTo(0,y);}
+app.addEventListener("input",function(e){if(e.target.id==="srch"){R.q=e.target.value.trim();var pos=e.target.selectionStart;render();var s=document.getElementById("srch");s.focus();try{s.setSelectionRange(pos,pos);}catch(_){}}});
+app.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.id==="gate"){document.getElementById("gateGo").click();}});
+render();
+})();
+</script>
+</body>
+</html>
